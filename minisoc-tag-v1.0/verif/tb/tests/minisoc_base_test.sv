@@ -14,7 +14,7 @@ class minisoc_base_test extends uvm_test;
     env = minisoc_env::type_id::create("env", this);
   endfunction
 
-  // Apenas dois agentes: o teste inicia as sequencias diretamente.
+  // O teste inicia as sequencias de clock/reset diretamente.
   task start_clock_and_reset();
     clock_seq clk = clock_seq::type_id::create("clk");
     reset_seq rst = reset_seq::type_id::create("rst");
@@ -27,7 +27,18 @@ class minisoc_base_test extends uvm_test;
     super.report_phase(phase);
     server=uvm_report_server::get_server();
     if(server.get_severity_count(UVM_ERROR)==0 && server.get_severity_count(UVM_FATAL)==0)
-      `uvm_info("STAGE1_PASS",$sformatf("clock=%0d reset_pulses=%0d released=%0d; clock/reset bootstrap only",env.stage1_checker.clock_samples,env.stage1_checker.reset_pulses,env.stage1_checker.released_samples),UVM_NONE)
-    else `uvm_info("STAGE1_FAIL","Inspect UVM errors; stage 1 did not pass",UVM_NONE)
+      `uvm_info("TEST_PASS",$sformatf("clock=%0d reset_pulses=%0d released=%0d; test=%s",
+        env.clock_reset_checker.clock_samples,env.clock_reset_checker.reset_pulses,
+        env.clock_reset_checker.released_samples,get_type_name()),UVM_NONE)
+    else `uvm_info("TEST_FAIL","Inspect UVM errors",UVM_NONE)
+  endfunction
+  // Propaga falhas UVM ao simulador/Make sem analisar logs por script.
+  function void final_phase(uvm_phase phase);
+    uvm_report_server server;
+    super.final_phase(phase);
+    server=uvm_report_server::get_server();
+    if(server.get_severity_count(UVM_ERROR)!=0 || server.get_severity_count(UVM_FATAL)!=0)
+      $fatal(1,"TEST_FAIL: UVM errors or fatals detected");
   endfunction
 endclass
+

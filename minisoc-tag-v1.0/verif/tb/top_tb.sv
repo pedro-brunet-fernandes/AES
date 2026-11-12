@@ -4,10 +4,12 @@ module top_tb;
   import minisoc_test_pkg::*;
   clock_if clk_if_inst();
   reset_if reset_if_inst();
+  spi_if spi_if_inst();
 
   minisoc_top dut (
     .clk(clk_if_inst.clk),.rst_n(reset_if_inst.rst_n),
-    .spi_sclk(1'b0), .spi_cs_n(1'b1), .spi_mosi(1'b0), .spi_miso(),
+    .spi_sclk(spi_if_inst.sclk), .spi_cs_n(spi_if_inst.cs_n),
+    .spi_mosi(spi_if_inst.mosi), .spi_miso(spi_if_inst.miso),
     .mem_clk(1'b0), .mem_i_data(32'b0), .mem_i_wr_en(1'b0),
     .mem_i_addr(10'b0), .mem_o_data()
   );
@@ -29,6 +31,7 @@ module top_tb;
     uvm_config_db#(virtual clock_if)::set(null,"uvm_test_top.env.clk_agt.*","vif",clk_if_inst);
     uvm_config_db#(virtual clock_if)::set(null,"uvm_test_top.env.rst_agt.*","clock_vif",clk_if_inst);
     uvm_config_db#(virtual reset_if)::set(null,"uvm_test_top.env.rst_agt.*","vif",reset_if_inst);
+    uvm_config_db#(virtual spi_if)::set(null,"uvm_test_top.env.spi_agt.*","vif",spi_if_inst);
     run_test();
   end
 
@@ -52,7 +55,7 @@ module top_tb;
   end
 
   initial begin
-    #10us;
+    #10us; // Cinco quadros SPI e inicializacao cabem neste limite.
     $fatal(1,"Global TB watchdog timeout");
   end
 

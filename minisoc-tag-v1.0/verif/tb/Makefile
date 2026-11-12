@@ -4,7 +4,6 @@ include Makefile.top
 
 FSDB_FILE ?= minisoc.fsdb
 VCD_FILE  ?= minisoc.vcd
-PYTHON    ?= python3
 RUN_LOG   ?= logs/$(UVM_TESTNAME)_$(SEED).log
 
 .PHONY: all test wave wave_vcd verdi \
@@ -23,7 +22,6 @@ vcs_run:
 	@mkdir -p "$(dir $(RUN_LOG))"
 	./simv +UVM_TESTNAME=$(UVM_TESTNAME) \
 		+ntb_random_seed=$(SEED) $(SIM_ARGS) -l "$(RUN_LOG)"
-	$(PYTHON) scripts/check_stage1_log.py "$(RUN_LOG)"
 
 # Abrir simulacao interativa
 vcs_gui:
@@ -36,7 +34,6 @@ vcs_fsdb_run:
 		+ntb_random_seed=$(SEED) \
 		+DUMP_FSDB +FSDB=$(FSDB_FILE) \
 		$(SIM_ARGS) -l vcs_fsdb_run.log
-	$(PYTHON) scripts/check_stage1_log.py vcs_fsdb_run.log
 
 # Compilar e gerar a waveform do teste selecionado
 wave: vcs_comp

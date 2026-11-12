@@ -3,7 +3,7 @@ class minisoc_clock_reset_test extends minisoc_smoke_test;
   function new(string name,uvm_component parent);super.new(name,parent);endfunction
   function void build_phase(uvm_phase phase);
     super.build_phase(phase);
-    uvm_config_db#(int unsigned)::set(this,"env.stage1_checker","expected_reset_pulses",3);
+    uvm_config_db#(int unsigned)::set(this,"env.clock_reset_checker","expected_reset_pulses",3);
   endfunction
   task run_phase(uvm_phase phase);
     reset_seq rst=reset_seq::type_id::create("rst_again");

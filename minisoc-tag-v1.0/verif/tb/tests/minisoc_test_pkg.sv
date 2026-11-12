@@ -3,8 +3,10 @@ package minisoc_test_pkg;
   import uvm_pkg::*;
   import clock_pkg::*;
   import reset_pkg::*;
+  import spi_pkg::*;
   import minisoc_env_pkg::*;
   `include "uvm_macros.svh"
+  `include "spi_seq.sv"
   `include "reset_seq.sv"
   `include "clock_seq.sv"
   `include "minisoc_base_test.sv"
