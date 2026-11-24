@@ -2,6 +2,7 @@ class minisoc_base_test extends uvm_test;
   `uvm_component_utils(minisoc_base_test)
   minisoc_env env;
   virtual clock_if clock_vif;
+  virtual reset_if reset_vif;
 
   function new(string name, uvm_component parent);
     super.new(name, parent);
@@ -11,6 +12,8 @@ class minisoc_base_test extends uvm_test;
     super.build_phase(phase);
     if (!uvm_config_db#(virtual clock_if)::get(this, "", "clock_vif", clock_vif))
       `uvm_fatal("NOVIF", "Test reference clock missing")
+    if (!uvm_config_db#(virtual reset_if)::get(this,"","reset_vif",reset_vif))
+      `uvm_fatal("NOVIF","Test reset interface missing")
     env = minisoc_env::type_id::create("env", this);
   endfunction
 
@@ -27,9 +30,7 @@ class minisoc_base_test extends uvm_test;
     super.report_phase(phase);
     server=uvm_report_server::get_server();
     if(server.get_severity_count(UVM_ERROR)==0 && server.get_severity_count(UVM_FATAL)==0)
-      `uvm_info("TEST_PASS",$sformatf("clock=%0d reset_pulses=%0d released=%0d; test=%s",
-        env.clock_reset_checker.clock_samples,env.clock_reset_checker.reset_pulses,
-        env.clock_reset_checker.released_samples,get_type_name()),UVM_NONE)
+      `uvm_info("TEST_PASS",get_type_name(),UVM_NONE)
     else `uvm_info("TEST_FAIL","Inspect UVM errors",UVM_NONE)
   endfunction
   // Propaga falhas UVM ao simulador/Make sem analisar logs por script.

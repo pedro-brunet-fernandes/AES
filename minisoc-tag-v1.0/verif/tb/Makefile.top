@@ -1,12 +1,17 @@
-# Configuracoes de compilacao
+# Configurações de compilação
 include Makefile.common
 
-# Selecione apenas um teste: deixe a outra linha comentada.
+# Selecione apenas um teste: deixe somente uma linha
+# UVM_TESTNAME descomentada.
 
-# Smoke: reset inicial de 8 ciclos
-#source /Tools/synopsys-scripts/snps.sh
-#UVM_TESTNAME := minisoc_smoke_test
+# Smoke: aplica reset inicial de 8 ciclos e verifica a inicialização
+# UVM_TESTNAME := minisoc_smoke_test
 
-# Clock/reset: reset inicial + resets de 2 e 12 ciclos
+# Clock/reset: aplica reset inicial e dois resets adicionais de 2 e 12 ciclos
 # UVM_TESTNAME := minisoc_clock_reset_test
 
+# SPI: lê VERSION, escreve em KEY0 e confere o valor lido
+# UVM_TESTNAME := minisoc_spi_test
+
+# Memória: escreve nos endereços 3 e 4 e confere as leituras
+ UVM_TESTNAME := minisoc_memory_test

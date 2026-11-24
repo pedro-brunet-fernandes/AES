@@ -5,13 +5,15 @@ module top_tb;
   clock_if clk_if_inst();
   reset_if reset_if_inst();
   spi_if spi_if_inst();
+  memory_if memory_if_inst();
 
   minisoc_top dut (
     .clk(clk_if_inst.clk),.rst_n(reset_if_inst.rst_n),
     .spi_sclk(spi_if_inst.sclk), .spi_cs_n(spi_if_inst.cs_n),
     .spi_mosi(spi_if_inst.mosi), .spi_miso(spi_if_inst.miso),
-    .mem_clk(1'b0), .mem_i_data(32'b0), .mem_i_wr_en(1'b0),
-    .mem_i_addr(10'b0), .mem_o_data()
+    .mem_clk(memory_if_inst.clk), .mem_i_data(memory_if_inst.wdata),
+    .mem_i_wr_en(memory_if_inst.wr_en), .mem_i_addr(memory_if_inst.addr),
+    .mem_o_data(memory_if_inst.rdata)
   );
 
   // Observacao interna do DUT.
@@ -32,6 +34,8 @@ module top_tb;
     uvm_config_db#(virtual clock_if)::set(null,"uvm_test_top.env.rst_agt.*","clock_vif",clk_if_inst);
     uvm_config_db#(virtual reset_if)::set(null,"uvm_test_top.env.rst_agt.*","vif",reset_if_inst);
     uvm_config_db#(virtual spi_if)::set(null,"uvm_test_top.env.spi_agt.*","vif",spi_if_inst);
+    uvm_config_db#(virtual memory_if)::set(null,"uvm_test_top.env.mem_agt.*","vif",memory_if_inst);
+    uvm_config_db#(virtual reset_if)::set(null, "uvm_test_top", "reset_vif", reset_if_inst);
     run_test();
   end
 

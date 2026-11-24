@@ -1,4 +1,4 @@
-// One complete physical frame; register reads are composed by the test.
+// Um quadro físico completo; as leituras de registradores são compostas pelo teste.
 class spi_seq extends uvm_sequence #(spi_item);
   `uvm_object_utils(spi_seq)
   bit [39:0] tx;
