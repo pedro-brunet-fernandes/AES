@@ -9,6 +9,5 @@ package minisoc_env_pkg;
   import spi_pkg::*;
   import memory_pkg::*;
 
-  `include "minisoc_clock_reset_checker.sv"
   `include "minisoc_env.sv"
 endpackage

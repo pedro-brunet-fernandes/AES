@@ -9,9 +9,7 @@ class minisoc_spi_test extends minisoc_base_test;
   function void build_phase(uvm_phase phase);
     super.build_phase(phase);
     void'($value$plusargs("SPI_DATA=%h",spi_data));
-    // KEY0 sera alterado. Defaults continuam obrigatorios durante reset.
-    uvm_config_db#(bit)::set(this,"env.clock_reset_checker","check_idle_defaults",0);
-  endfunction
+ endfunction
 
   task frame(bit read_request, bit [5:0] addr, bit [31:0] value,
              output logic [39:0] response);

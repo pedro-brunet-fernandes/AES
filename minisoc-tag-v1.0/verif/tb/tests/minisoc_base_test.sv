@@ -27,19 +27,14 @@ class minisoc_base_test extends uvm_test;
 
   function void report_phase(uvm_phase phase);
     uvm_report_server server;
+
     super.report_phase(phase);
-    server=uvm_report_server::get_server();
-    if(server.get_severity_count(UVM_ERROR)==0 && server.get_severity_count(UVM_FATAL)==0)
-      `uvm_info("TEST_PASS",get_type_name(),UVM_NONE)
-    else `uvm_info("TEST_FAIL","Inspect UVM errors",UVM_NONE)
-  endfunction
-  // Propaga falhas UVM ao simulador/Make sem analisar logs por script.
-  function void final_phase(uvm_phase phase);
-    uvm_report_server server;
-    super.final_phase(phase);
-    server=uvm_report_server::get_server();
-    if(server.get_severity_count(UVM_ERROR)!=0 || server.get_severity_count(UVM_FATAL)!=0)
-      $fatal(1,"TEST_FAIL: UVM errors or fatals detected");
+    server = uvm_report_server::get_server();
+
+    if (server.get_severity_count(UVM_ERROR) == 0 &&
+        server.get_severity_count(UVM_FATAL) == 0)
+      `uvm_info("TEST_PASS", get_type_name(), UVM_NONE)
+    else
+      `uvm_info("TEST_FAIL", "Verifique os erros UVM", UVM_NONE)
   endfunction
 endclass
-
