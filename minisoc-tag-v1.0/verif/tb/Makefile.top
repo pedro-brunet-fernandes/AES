@@ -11,7 +11,7 @@ include Makefile.common
 # UVM_TESTNAME := minisoc_clock_reset_test
 
 # SPI: lê VERSION, escreve em KEY0 e confere o valor lido
-# UVM_TESTNAME := minisoc_spi_test
+ UVM_TESTNAME := minisoc_spi_test
 
 # Memória: escreve nos endereços 3 e 4 e confere as leituras
- UVM_TESTNAME := minisoc_memory_test
+# UVM_TESTNAME := minisoc_memory_test
