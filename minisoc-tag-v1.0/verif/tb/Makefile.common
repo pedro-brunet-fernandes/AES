@@ -29,7 +29,7 @@ TB_INCDIRS := \
   +incdir+agents/reset_agent \
   +incdir+agents/spi_agent \
   +incdir+agents/memory_agent \
-  +incdir+env +incdir+sequences +incdir+tests
+  +incdir+env +incdir+refmod +incdir+sequences +incdir+tests
 
 VCS_KDB := -kdb
 VCS_DEBUG := -debug_access+all
@@ -41,5 +41,13 @@ SEED ?= 1
 UVM_TESTNAME ?= minisoc_smoke_test
 
 .PHONY: vcs_comp
-vcs_comp:
+VCS_HOME ?= /Tools/synopsys/vcs/X-2025.06-SP2
+AES_DPI_DIR := refmod/cpp
+AES_DPI_FLAGS := -sv_lib ./$(AES_DPI_DIR)/libaes_dpi
+
+.PHONY: aes_dpi
+aes_dpi:
+	$(MAKE) -C $(AES_DPI_DIR) libaes_dpi.so VCS_HOME="$(VCS_HOME)"
+
+vcs_comp: aes_dpi
 	vcs $(VCS_FLAGS) $(TB_INCDIRS) $(RTL_FILES) $(TB_FILES) -top top_tb -o simv

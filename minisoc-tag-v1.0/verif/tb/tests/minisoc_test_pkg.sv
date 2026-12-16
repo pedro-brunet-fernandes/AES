@@ -15,5 +15,7 @@ package minisoc_test_pkg;
   `include "memory_seq.sv"
   `include "minisoc_spi_test.sv"
   `include "minisoc_memory_test.sv"
+  `include "aes_virtual_sequencer_sequence.sv"
+  `include "aes_encrypt_decrypt_test.sv"
   `include "minisoc_clock_reset_test.sv"
 endpackage

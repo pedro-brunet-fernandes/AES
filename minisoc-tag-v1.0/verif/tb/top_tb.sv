@@ -59,7 +59,9 @@ module top_tb;
   end
 
   initial begin
-    #10us; // Cinco quadros SPI e inicializacao cabem neste limite.
+    int unsigned timeout_us = 1000;
+    void'($value$plusargs("TB_TIMEOUT_US=%d", timeout_us));
+    #(timeout_us * 1us);
     $fatal(1,"Global TB watchdog timeout");
   end
 
